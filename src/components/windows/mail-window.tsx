@@ -50,16 +50,6 @@ const messages: {
     body: "Browse my GitHub to see code, projects, and contributions. Most of my personal and academic projects live here.\n\nCurrently working on a few things I'll be open-sourcing soon.",
     action: { label: 'Visit GitHub', href: 'https://github.com/varunsharma' },
   },
-  {
-    id: 'phone',
-    from: 'Phone',
-    subject: '(408) 505-2376',
-    preview: 'Available for calls and texts...',
-    time: 'Anytime',
-    color: '#34C759',
-    body: 'Feel free to call or text. I\'m generally available during Pacific hours (PST).\n\nFor initial outreach, email is preferred — but if we\'re already in conversation, calling works great.',
-    action: { label: 'Call Now', href: 'tel:4085052376' },
-  },
 ];
 
 export function MailWindowContent() {

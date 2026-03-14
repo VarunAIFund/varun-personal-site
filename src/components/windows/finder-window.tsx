@@ -160,7 +160,6 @@ function EducationPane() {
 function ContactPane() {
   const contacts = [
     { label: 'Email', value: 'vas001@ucsd.edu', href: 'mailto:vas001@ucsd.edu', color: '#3478F6' },
-    { label: 'Phone', value: '(408) 505-2376', href: 'tel:4085052376', color: '#34C759' },
     { label: 'LinkedIn', value: 'linkedin.com/in/varun-sharma', href: 'https://linkedin.com/in/varun-sharma', color: '#0A66C2' },
     { label: 'GitHub', value: 'github.com/varunsharma', href: 'https://github.com/varunsharma', color: '#1C1C1E' },
   ];

@@ -63,9 +63,12 @@ export interface MacWindowProps {
   position: { x: number; y: number };
   zIndex: number;
   children: React.ReactNode;
+  isMaximized: boolean;
   onClose: () => void;
   onFocus: () => void;
   onMove: (pos: { x: number; y: number }) => void;
+  onMaximize: () => void;
+  onMinimize: () => void;
 }
 
 export function MacWindow({
@@ -76,9 +79,12 @@ export function MacWindow({
   position,
   zIndex,
   children,
+  isMaximized,
   onClose,
   onFocus,
   onMove,
+  onMaximize,
+  onMinimize,
 }: MacWindowProps) {
   const theme = windowThemes[id] ?? windowThemes.finder;
   const dragOffset = useRef<{ x: number; y: number } | null>(null);
@@ -112,6 +118,41 @@ export function MacWindow({
     [position, onFocus, onMove],
   );
 
+  // const handleMinimize = useCallback(
+  //   (e: React.MouseEvent) => {
+  //     e.stopPropagation();
+  //     setIsAnimatingOut(true);
+  //     setTimeout(() => {
+  //       setIsAnimatingOut(false);
+  //       onMinimize();
+  //     }, 200);
+  //   },
+  //   [onMinimize],
+  // );
+
+  const sharedStyle: React.CSSProperties = {
+    zIndex,
+    background: theme.bg,
+    ...(theme.blur
+      ? {
+          backdropFilter: 'blur(40px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(40px) saturate(180%)',
+        }
+      : {}),
+    border: `1px solid ${theme.border}`,
+    boxShadow: theme.light
+      ? '0 20px 60px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.12)'
+      : '0 28px 70px rgba(0,0,0,0.65), 0 8px 24px rgba(0,0,0,0.4)',
+    userSelect: 'none',
+  };
+
+  const positionStyle: React.CSSProperties = {
+    left: position.x,
+    top: position.y,
+    width,
+    maxHeight: '72vh',
+  };
+
   const titleTextColor = theme.light ? 'rgba(0,0,0,0.5)' : 'rgba(255,255,255,0.6)';
   const dividerColor = theme.light ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.07)';
   const scrollbarColor = theme.light
@@ -121,30 +162,12 @@ export function MacWindow({
   return (
     <div
       className="absolute rounded-xl overflow-hidden flex flex-col"
-      style={{
-        left: position.x,
-        top: position.y,
-        width,
-        maxHeight: '72vh',
-        zIndex,
-        background: theme.bg,
-        ...(theme.blur
-          ? {
-              backdropFilter: 'blur(40px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(40px) saturate(180%)',
-            }
-          : {}),
-        border: `1px solid ${theme.border}`,
-        boxShadow: theme.light
-          ? '0 20px 60px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.12)'
-          : '0 28px 70px rgba(0,0,0,0.65), 0 8px 24px rgba(0,0,0,0.4)',
-        userSelect: 'none',
-      }}
+      style={{ ...sharedStyle, ...positionStyle }}
       onMouseDown={onFocus}
     >
       {/* Title bar */}
       <div
-        className="flex items-center gap-2 px-3.5 py-2.5 cursor-grab active:cursor-grabbing shrink-0"
+        className="flex items-center gap-2 px-3.5 py-2.5 shrink-0 cursor-grab active:cursor-grabbing"
         style={{
           background: theme.titleBg,
           borderBottom: `1px solid ${dividerColor}`,
@@ -153,7 +176,7 @@ export function MacWindow({
       >
         {/* Traffic lights */}
         <button
-          className="w-3 h-3 rounded-full bg-[#FF5F57] shrink-0 flex items-center justify-center group"
+          className="w-3 h-3 rounded-full bg-[#FF5F57] shrink-0"
           style={{ boxShadow: '0 0 0 0.5px rgba(0,0,0,0.15)' }}
           onClick={(e) => {
             e.stopPropagation();
@@ -161,13 +184,15 @@ export function MacWindow({
           }}
           onMouseDown={(e) => e.stopPropagation()}
         />
-        <div
+        <button
           className="w-3 h-3 rounded-full bg-[#FEBC2E] shrink-0"
           style={{ boxShadow: '0 0 0 0.5px rgba(0,0,0,0.12)' }}
+          onMouseDown={(e) => e.stopPropagation()}
         />
-        <div
+        <button
           className="w-3 h-3 rounded-full bg-[#28C840] shrink-0"
           style={{ boxShadow: '0 0 0 0.5px rgba(0,0,0,0.12)' }}
+          onMouseDown={(e) => e.stopPropagation()}
         />
 
         {/* Title */}

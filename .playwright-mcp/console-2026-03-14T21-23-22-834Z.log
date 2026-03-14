@@ -1,0 +1,290 @@
+[     422ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+      <LoadingBoundary name="/" loading={null}>
+        <HTTPAccessFallbackBoundary notFound={<SegmentViewNode>} forbidden={undefined} unauthorized={undefined}>
+          <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<SegmentViewNode>} forbidden={undefined} ...>
+            <RedirectBoundary>
+              <RedirectErrorBoundary router={{...}}>
+                <InnerLayoutRouter url="/" tree={[...]} params={{}} cacheNode={{rsc:<Fragment>, ...}} segmentPath={[...]} ...>
+                  <SegmentViewNode type="page" pagePath="page.tsx">
+                    <SegmentTrieNode>
+                    <ClientPageRoot Component={function Home} serverProvidedParams={{...}}>
+                      <Home params={Promise} searchParams={Promise}>
+                        <div className="fixed inse..." style={{...}}>
+                          <div>
+                          <div>
+                          <div>
+                          <div>
+                          <MenuBar>
+                          <div>
+                          <div>
+                          <div className="fixed bott..." style={{zIndex:100}}>
+                            <MacOSDock apps={[...]} onAppClick={function Home.useCallback[openWindow]} openApps={[...]}>
+                              <div
+                                ref={{current:null}}
+                                className={"backdrop-blur-md "}
+                                style={{
++                                 width: "354.688px"
+-                                 width: "425.6px"
++                                 background: "rgba(45, 45, 45, 0.75)"
++                                 borderRadius: "21.168000000000003px"
++                                 border: "1px solid rgba(255, 255, 255, 0.15)"
++                                 boxShadow: "\n          0 5.292000000000001px 21.168000000000003px rgba(0, 0, 0, 0.4..."
++                                 padding: "8px"
+-                                 background-image: "initial"
+-                                 background-position-x: "initial"
+-                                 background-position-y: "initial"
+-                                 background-size: "initial"
+-                                 background-repeat: "initial"
+-                                 background-attachment: "initial"
+-                                 background-origin: "initial"
+-                                 background-clip: "initial"
+-                                 background-color: "rgba(45, 45, 45, 0.75)"
+-                                 border-top-left-radius: "25.6px"
+-                                 border-top-right-radius: "25.6px"
+-                                 border-bottom-right-radius: "25.6px"
+-                                 border-bottom-left-radius: "25.6px"
+-                                 border-top-width: "1px"
+-                                 border-right-width: "1px"
+-                                 border-bottom-width: "1px"
+-                                 border-left-width: "1px"
+-                                 border-top-style: "solid"
+-                                 border-right-style: "solid"
+-                                 border-bottom-style: "solid"
+-                                 border-left-style: "solid"
+-                                 border-top-color: "rgba(255, 255, 255, 0.15)"
+-                                 border-right-color: "rgba(255, 255, 255, 0.15)"
+-                                 border-bottom-color: "rgba(255, 255, 255, 0.15)"
+-                                 border-left-color: "rgba(255, 255, 255, 0.15)"
+-                                 border-image-source: "initial"
+-                                 border-image-slice: "initial"
+-                                 border-image-width: "initial"
+-                                 border-image-outset: "initial"
+-                                 border-image-repeat: "initial"
+-                                 box-shadow: "rgba(0, 0, 0, 0.4) 0px 6.4px 25.6px, rgba(0, 0, 0, 0.3) 0px 3.2px 12.8p..."
+-                                 padding-top: "8px"
+-                                 padding-right: "8px"
+-                                 padding-bottom: "8px"
+-                                 padding-left: "8px"
+                                }}
+                                onMouseMove={function MacOSDock.useCallback[handleMouseMove]}
+                                onMouseLeave={function MacOSDock.useCallback[handleMouseLeave]}
+                              >
+                                <div
+                                  className="relative"
++                                 style={{height:"52.92px",width:"100%"}}
+-                                 style={{height:"64px",width:"100%"}}
+                                >
+                                  <div
+                                    ref={function ref}
+                                    className="absolute cursor-pointer flex flex-col items-center justify-end"
+                                    title="About Me"
+                                    onClick={function onClick}
+                                    style={{
++                                     left: "-26.46px"
+-                                     left: "-32px"
++                                     bottom: "0px"
+-                                     bottom: "0px"
++                                     width: "52.92px"
+-                                     width: "64px"
++                                     height: "52.92px"
+-                                     height: "64px"
++                                     transformOrigin: "bottom center"
++                                     zIndex: 10
+-                                     transform-origin: "center bottom"
+-                                     z-index: "10"
+                                    }}
+                                  >
+                                    <img
+                                      src="https://cdn.jim-nielsen.com/macos/1024/finder-2021-09-10.png?rf=1024"
+                                      alt="About Me"
++                                     width={52.92}
+-                                     width="64"
++                                     height={52.92}
+-                                     height="64"
+                                      className="object-contain"
+                                      style={{
++                                       filter: "drop-shadow(0 1.5876px 3.1752px rgba(0,0,0,0.2))"
+-                                       filter: "drop-shadow(rgba(0, 0, 0, 0.2) 0px 1.92px 3.84px)"
+                                      }}
+                                    >
+                                  <div
+                                    ref={function ref}
+                                    className="absolute cursor-pointer flex flex-col items-center justify-end"
+                                    title="Experience"
+                                    onClick={function onClick}
+                                    style={{
++                                     left: "-26.46px"
+-                                     left: "-32px"
++                                     bottom: "0px"
+-                                     bottom: "0px"
++                                     width: "52.92px"
+-                                     width: "64px"
++                                     height: "52.92px"
+-                                     height: "64px"
++                                     transformOrigin: "bottom center"
++                                     zIndex: 10
+-                                     transform-origin: "center bottom"
+-                                     z-index: "10"
+                                    }}
+                                  >
+                                    <img
+                                      src="https://cdn.jim-nielsen.com/macos/1024/notes-2021-05-25.png?rf=1024"
+                                      alt="Experience"
++                                     width={52.92}
+-                                     width="64"
++                                     height={52.92}
+-                                     height="64"
+                                      className="object-contain"
+                                      style={{
++                                       filter: "drop-shadow(0 1.5876px 3.1752px rgba(0,0,0,0.2))"
+-                                       filter: "drop-shadow(rgba(0, 0, 0, 0.2) 0px 1.92px 3.84px)"
+                                      }}
+                                    >
+                                  <div
+                                    ref={function ref}
+                                    className="absolute cursor-pointer flex flex-col items-center justify-end"
+                                    title="Projects"
+                                    onClick={function onClick}
+                                    style={{
++                                     left: "-26.46px"
+-                                     left: "-32px"
++                                     bottom: "0px"
+-                                     bottom: "0px"
++                                     width: "52.92px"
+-                                     width: "64px"
++                                     height: "52.92px"
+-                                     height: "64px"
++                                     transformOrigin: "bottom center"
++                                     zIndex: 10
+-                                     transform-origin: "center bottom"
+-                                     z-index: "10"
+                                    }}
+                                  >
+                                    <img
+                                      src="https://cdn.jim-nielsen.com/macos/1024/photos-2021-05-28.png?rf=1024"
+                                      alt="Projects"
++                                     width={52.92}
+-                                     width="64"
++                                     height={52.92}
+-                                     height="64"
+                                      className="object-contain"
+                                      style={{
++                                       filter: "drop-shadow(0 1.5876px 3.1752px rgba(0,0,0,0.2))"
+-                                       filter: "drop-shadow(rgba(0, 0, 0, 0.2) 0px 1.92px 3.84px)"
+                                      }}
+                                    >
+                                  <div
+                                    ref={function ref}
+                                    className="absolute cursor-pointer flex flex-col items-center justify-end"
+                                    title="Skills"
+                                    onClick={function onClick}
+                                    style={{
++                                     left: "-26.46px"
+-                                     left: "-32px"
++                                     bottom: "0px"
+-                                     bottom: "0px"
++                                     width: "52.92px"
+-                                     width: "64px"
++                                     height: "52.92px"
+-                                     height: "64px"
++                                     transformOrigin: "bottom center"
++                                     zIndex: 10
+-                                     transform-origin: "center bottom"
+-                                     z-index: "10"
+                                    }}
+                                  >
+                                    <img
+                                      src="https://cdn.jim-nielsen.com/macos/1024/terminal-2021-06-03.png?rf=1024"
+                                      alt="Skills"
++                                     width={52.92}
+-                                     width="64"
++                                     height={52.92}
+-                                     height="64"
+                                      className="object-contain"
+                                      style={{
++                                       filter: "drop-shadow(0 1.5876px 3.1752px rgba(0,0,0,0.2))"
+-                                       filter: "drop-shadow(rgba(0, 0, 0, 0.2) 0px 1.92px 3.84px)"
+                                      }}
+                                    >
+                                  <div
+                                    ref={function ref}
+                                    className="absolute cursor-pointer flex flex-col items-center justify-end"
+                                    title="Contact"
+                                    onClick={function onClick}
+                                    style={{
++                                     left: "-26.46px"
+-                                     left: "-32px"
++                                     bottom: "0px"
+-                                     bottom: "0px"
++                                     width: "52.92px"
+-                                     width: "64px"
++                                     height: "52.92px"
+-                                     height: "64px"
++                                     transformOrigin: "bottom center"
++                                     zIndex: 10
+-                                     transform-origin: "center bottom"
+-                                     z-index: "10"
+                                    }}
+                                  >
+                                    <img
+                                      src="https://cdn.jim-nielsen.com/macos/1024/mail-2021-05-25.png?rf=1024"
+                                      alt="Contact"
++                                     width={52.92}
+-                                     width="64"
++                                     height={52.92}
+-                                     height="64"
+                                      className="object-contain"
+                                      style={{
++                                       filter: "drop-shadow(0 1.5876px 3.1752px rgba(0,0,0,0.2))"
+-                                       filter: "drop-shadow(rgba(0, 0, 0, 0.2) 0px 1.92px 3.84px)"
+                                      }}
+                                    >
+                                  <div
+                                    ref={function ref}
+                                    className="absolute cursor-pointer flex flex-col items-center justify-end"
+                                    title="Resume"
+                                    onClick={function onClick}
+                                    style={{
++                                     left: "-26.46px"
+-                                     left: "-32px"
++                                     bottom: "0px"
+-                                     bottom: "0px"
++                                     width: "52.92px"
+-                                     width: "64px"
++                                     height: "52.92px"
+-                                     height: "64px"
++                                     transformOrigin: "bottom center"
++                                     zIndex: 10
+-                                     transform-origin: "center bottom"
+-                                     z-index: "10"
+                                    }}
+                                  >
+                                    <img
+                                      src="https://cdn.jim-nielsen.com/macos/1024/calendar-2021-04-29.png?rf=1024"
+                                      alt="Resume"
++                                     width={52.92}
+-                                     width="64"
++                                     height={52.92}
+-                                     height="64"
+                                      className="object-contain"
+                                      style={{
++                                       filter: "drop-shadow(0 1.5876px 3.1752px rgba(0,0,0,0.2))"
+-                                       filter: "drop-shadow(rgba(0, 0, 0, 0.2) 0px 1.92px 3.84px)"
+                                      }}
+                                    >
+                  ...
+                ...
+ @ http://localhost:3000/_next/static/chunks/node_modules_next_dist_f3530cac._.js:3127

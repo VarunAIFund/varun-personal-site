@@ -19,6 +19,9 @@ type WindowState = {
   zIndex: number;
   position: { x: number; y: number };
   isOpen: boolean;
+  isMinimized: boolean;
+  isMaximized: boolean;
+  savedPosition?: { x: number; y: number };
 };
 
 type WindowsMap = Record<string, WindowState>;
@@ -69,7 +72,10 @@ function getInitialPosition(index: number) {
 }
 
 const initialWindows: WindowsMap = Object.fromEntries(
-  windowOrder.map((id, i) => [id, { id, zIndex: i + 1, position: getInitialPosition(i), isOpen: false }]),
+  windowOrder.map((id, i) => [
+    id,
+    { id, zIndex: i + 1, position: getInitialPosition(i), isOpen: false, isMinimized: false, isMaximized: false },
+  ]),
 );
 
 // ---------------------------------------------------------------------------
@@ -142,19 +148,58 @@ export default function Home() {
 
   const openWindow = useCallback((id: string) => {
     setWindows(prev => {
+      const win = prev[id];
       zCounter += 1;
-      return { ...prev, [id]: { ...prev[id], isOpen: true, zIndex: zCounter } };
+      if (win.isOpen && win.isMinimized) {
+        // Restore from minimized state
+        return { ...prev, [id]: { ...win, isMinimized: false, zIndex: zCounter } };
+      }
+      if (win.isOpen) {
+        // Bring to front
+        return { ...prev, [id]: { ...win, zIndex: zCounter } };
+      }
+      // Open fresh
+      return { ...prev, [id]: { ...win, isOpen: true, isMinimized: false, zIndex: zCounter } };
     });
   }, []);
 
   const closeWindow = useCallback((id: string) => {
-    setWindows(prev => ({ ...prev, [id]: { ...prev[id], isOpen: false } }));
+    setWindows(prev => ({ ...prev, [id]: { ...prev[id], isOpen: false, isMaximized: false, isMinimized: false } }));
   }, []);
 
   const focusWindow = useCallback((id: string) => {
     setWindows(prev => {
       zCounter += 1;
       return { ...prev, [id]: { ...prev[id], zIndex: zCounter } };
+    });
+  }, []);
+
+  const minimizeWindow = useCallback((id: string) => {
+    setWindows(prev => ({ ...prev, [id]: { ...prev[id], isMinimized: true } }));
+  }, []);
+
+  const maximizeWindow = useCallback((id: string) => {
+    setWindows(prev => {
+      const win = prev[id];
+      if (win.isMaximized) {
+        return {
+          ...prev,
+          [id]: {
+            ...win,
+            isMaximized: false,
+            position: win.savedPosition ?? win.position,
+            savedPosition: undefined,
+          },
+        };
+      }
+      return {
+        ...prev,
+        [id]: {
+          ...win,
+          isMaximized: true,
+          savedPosition: win.position,
+        },
+      };
     });
   }, []);
 
@@ -206,7 +251,7 @@ export default function Home() {
       <div className="absolute inset-0" style={{ paddingTop: '28px', paddingBottom: '96px' }}>
         {windowOrder.map(id => {
           const win = windows[id];
-          if (!win.isOpen) return null;
+          if (!win.isOpen || win.isMinimized) return null;
           const meta = windowMeta[id];
           const theme = windowThemes[id];
           return (
@@ -218,9 +263,12 @@ export default function Home() {
               width={meta.width}
               position={win.position}
               zIndex={win.zIndex}
+              isMaximized={win.isMaximized}
               onClose={() => closeWindow(id)}
               onFocus={() => focusWindow(id)}
               onMove={pos => moveWindow(id, pos)}
+              onMaximize={() => maximizeWindow(id)}
+              onMinimize={() => minimizeWindow(id)}
             >
               {/* Enforce content bg to match theme */}
               <div style={{ background: theme.bg, minHeight: '100%' }}>
